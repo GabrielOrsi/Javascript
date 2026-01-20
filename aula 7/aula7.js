@@ -14,3 +14,31 @@ const soma = numeros.reduce((acumulador, atual) => {
 })
 
 /*console.log(soma)*/
+
+
+const totalVendas = produtos.reduce((acumulador, produto) => {
+
+
+
+    return acumulador + (produto.preco * produto.quantidade)
+}, 0)
+
+/*console.log(totalVendas.toLocaleString('pt-br', {
+            style: 'currency', currency: 'BRL'
+}))*/
+
+
+const novosProdutos = produtos.map( produto => { 
+    
+    
+    const novoPreco = produto.temDesconto ? produto.preco * 0.9 : produto.preco 
+    return {
+        id: produto.id,
+        nome: produto.nome,
+        preco: novoPreco.toLocaleString('pt-br', {
+            style: 'currency', currency: 'BRL'
+        }), 
+        quantidade: produto.quantidade
+    }
+
+})

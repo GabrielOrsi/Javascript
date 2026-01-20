@@ -11,28 +11,3 @@ const produtos = [
     {id: 10, nome:'Caixa de Som', preco: 1000.99, temDesconto: true, quantidade: 7},
 ];
 
-const novosProdutos = produtos.map( produto => { 
-    
-    
-    const novoPreco = produto.temDesconto ? produto.preco * 0.9 : produto.preco 
-    return {
-        id: produto.id,
-        nome: produto.nome,
-        preco: novoPreco.toLocaleString('pt-br', {
-            style: 'currency', currency: 'BRL'
-        }), 
-        quantidade: produto.quantidade
-    }
-
-})
-
-const totalVendas = produtos.reduce((acumulador, produto) => {
-
-
-
-    return acumulador + (produto.preco * produto.quantidade)
-}, 0)
-
-console.log(totalVendas.toLocaleString('pt-br', {
-            style: 'currency', currency: 'BRL'
-}))
