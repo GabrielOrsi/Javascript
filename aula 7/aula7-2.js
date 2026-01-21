@@ -11,3 +11,11 @@ const produtos = [
     {id: 10, nome:'Caixa de Som', preco: 1000.99, temDesconto: true, quantidade: 7},
 ];
 
+const faturamentoTotal = produtos.map ( produto => {
+    return {...produto, quantidade: produto.quantidade + 10}
+}).filter( produto => produto.temDesconto).reduce((acumulador, produto) => acumulador + produto.quantidade * produto.preco, 0,)
+
+
+
+
+console.log(faturamentoTotal.toLocaleString('pr-br', { style: 'currency', currency:  'BRL'}))
